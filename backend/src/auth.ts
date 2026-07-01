@@ -36,7 +36,7 @@ router.get('/auth/callback', async (req, res) => {
     upsertUser(profile.id!, profile.email!, tokens.refresh_token!);
 
     (req.session as any).userId = profile.id;
-    res.redirect('http://localhost:3000');
+    res.redirect(process.env.FRONTEND_URL || 'http://localhost:3000');
   } catch (err) {
     console.error(err);
     res.status(500).send('Authentication failed');

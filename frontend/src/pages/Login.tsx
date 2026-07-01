@@ -11,7 +11,7 @@ export default function Login() {
         </p>
       </div>
       <a
-        href="http://localhost:3001/auth/google"
+        href={`${import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001'}/auth/google`}
         style={{
           display: 'flex', alignItems: 'center', gap: 12,
           background: '#fff', border: '1px solid #dadce0', borderRadius: 8,
